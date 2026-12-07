@@ -807,7 +807,7 @@ body.sin-movimiento .cursor-tecleo, body.sin-movimiento .cursor-terminal { displ
    de nave sin tener que cargar aquí toda su hoja de estilos. */
 .rejilla-formaciones {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px;
-  max-width: 480px; /* de momento solo hay una formación: que no flote perdida en una rejilla ancha */
+  max-width: 760px; /* dos tarjetas: que no floten perdidas en una rejilla ancha */
 }
 .tarjeta-neon {
   --n-vacio: #05070f; --n-casco-borde: rgba(140, 170, 255, .22);
@@ -853,6 +853,32 @@ body.sin-movimiento .cursor-tecleo, body.sin-movimiento .cursor-terminal { displ
   transition: box-shadow .2s ease, transform .2s ease;
 }
 .tarjeta-neon:hover .boton-neon { box-shadow: var(--n-glow-fuerte); transform: translateY(-1px); }
+
+/* Tarjeta de TecnoLab: paleta «Cuaderno de laboratorio» de esa web (verde pizarra y cuadrícula). */
+.tarjeta-tecnolab {
+  display: flex; flex-direction: column; align-items: flex-start; text-decoration: none;
+  background-color: #0E1D1A;
+  background-image: linear-gradient(rgba(200, 235, 220, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(200, 235, 220, .06) 1px, transparent 1px);
+  background-size: 24px 24px; border: 1px solid #24433C; border-radius: 14px; padding: 28px 26px;
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.tarjeta-tecnolab:hover { border-color: #10B981; box-shadow: 0 0 18px rgba(16, 185, 129, .35); transform: translateY(-3px); }
+.tarjeta-tecnolab .eyebrow-tecnolab {
+  font-family: 'IBM Plex Mono', monospace; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase;
+  color: #34D399; margin-bottom: 16px;
+}
+.tarjeta-tecnolab h2 { font-family: 'Chakra Petch', sans-serif; font-size: 2rem; text-transform: uppercase; color: #E8EFEA; margin-bottom: 10px; }
+.tarjeta-tecnolab h2 em { font-style: normal; color: #34D399; }
+.tarjeta-tecnolab .gancho { color: #C8D3CD; font-size: .98rem; line-height: 1.55; margin-bottom: 22px; }
+.tarjeta-tecnolab .acceso-tecnolab {
+  font-family: 'IBM Plex Mono', monospace; font-size: .76rem; color: #9DB0A8;
+  display: flex; align-items: center; gap: 7px; margin: auto 0 22px;
+}
+.tarjeta-tecnolab .acceso-tecnolab svg { width: 14px; height: 14px; stroke: #9DB0A8; fill: none; flex: none; }
+.boton-tecnolab {
+  font-family: 'Chakra Petch', sans-serif; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  font-size: .86rem; color: #052E22; background: #10B981; border-radius: 999px; padding: 11px 22px;
+}
 
 /* Accesibilidad: respetar la preferencia de menos movimiento */
 @media (prefers-reduced-motion: reduce) {
